@@ -8,7 +8,7 @@ const { class: className } = Astro.props;
 
 <section
   id="comments"
-  class:list={['not-prose meow-comments-root', className]}
+  class:list={["not-prose meow-comments-root", className]}
   aria-label="文章评论区"
 >
   <!-- 顶部标题栏与排序 / 博主审查池入口 -->
@@ -26,7 +26,9 @@ const { class: className } = Astro.props;
       </span>
       <span
         data-mc-views-badge
-        class="text-xs text-gray-400 dark:text-gray-500 hidden sm:inline-flex items-center gap-1 tabular-nums"
+        class="text-xs text-gray-400 dark:text-gray-500 hidden items-center gap-1 tabular-nums select-none"
+        data-tooltip="阅读量"
+        aria-label="阅读量"
       ></span>
     </div>
 
@@ -36,7 +38,11 @@ const { class: className } = Astro.props;
         role="group"
         aria-label="评论排序方式"
       >
-        <button type="button" data-mc-sort="newest" class="mc-sort-btn is-active">
+        <button
+          type="button"
+          data-mc-sort="newest"
+          class="mc-sort-btn is-active"
+        >
           最新
         </button>
         <button type="button" data-mc-sort="oldest" class="mc-sort-btn">
@@ -51,11 +57,21 @@ const { class: className } = Astro.props;
         type="button"
         data-mc-refresh
         class="mc-icon-btn"
-        title="刷新评论列表"
+        data-tooltip="刷新评论列表"
         aria-label="刷新评论列表"
       >
-        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        <svg
+          class="w-4 h-4"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+          />
         </svg>
       </button>
 
@@ -64,14 +80,26 @@ const { class: className } = Astro.props;
         data-mc-admin-toggle
         class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-amber-300/80 dark:border-amber-500/40 bg-amber-50/90 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 hover:brightness-95 transition-all cursor-pointer"
       >
-        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        <svg
+          class="w-3.5 h-3.5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+          />
         </svg>
         <span>审查池</span>
         <span
           data-mc-admin-pending-dot
           class="hidden px-1.5 py-0.2 rounded-full bg-amber-500 text-white text-[10px] font-bold tabular-nums"
-        >0</span>
+        >
+          0
+        </span>
       </button>
     </div>
   </div>
@@ -95,8 +123,18 @@ const { class: className } = Astro.props;
         data-mc-admin-drain
         class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-primary text-white hover:opacity-90 transition-all cursor-pointer disabled:opacity-50"
       >
-        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        <svg
+          class="w-3.5 h-3.5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M13 10V3L4 14h7v7l9-11h-7z"
+          />
         </svg>
         <span>立即刷批送审</span>
       </button>
@@ -109,7 +147,11 @@ const { class: className } = Astro.props;
 
     <div class="flex items-center justify-between gap-2 flex-wrap">
       <div class="inline-flex items-center gap-1.5 text-xs">
-        <button type="button" data-mc-admin-tab="pending" class="mc-sort-btn is-active">
+        <button
+          type="button"
+          data-mc-admin-tab="pending"
+          class="mc-sort-btn is-active"
+        >
           待审查队列
         </button>
         <button type="button" data-mc-admin-tab="rejected" class="mc-sort-btn">
@@ -119,7 +161,10 @@ const { class: className } = Astro.props;
       <span data-mc-admin-msg class="text-xs text-primary font-medium"></span>
     </div>
 
-    <div data-mc-admin-list class="space-y-2.5 max-h-96 overflow-y-auto pr-1"></div>
+    <div
+      data-mc-admin-list
+      class="space-y-2.5 max-h-96 overflow-y-auto pr-1"
+    ></div>
   </div>
 
   <!-- 发言卡片（登录态自动切换） -->
@@ -134,13 +179,23 @@ const { class: className } = Astro.props;
     >
       <div class="flex items-center gap-3.5 text-center sm:text-left">
         <div class="w-11 h-11 rounded-2xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"
+            />
           </svg>
         </div>
         <div>
           <p class="text-sm font-semibold text-[var(--color-text)]">
-            使用「猫猫互联」登录后即可发表评论或点赞喵~
+            使用「猫猫互联」登录后即可发表评论或赞踩喵~
           </p>
           <p class="text-xs text-gray-400 dark:text-gray-500 mt-0.5">
             全站同域无感同步头像与昵称，登录完成后切回本页会自动刷新状态
@@ -157,8 +212,18 @@ const { class: className } = Astro.props;
           class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-primary text-white hover:opacity-90 shadow-sm transition-all"
         >
           <span>前往猫猫互联登录</span>
-          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          <svg
+            class="w-3.5 h-3.5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+            />
           </svg>
         </a>
         <button
@@ -199,8 +264,7 @@ const { class: className } = Astro.props;
               </span>
             </div>
             <p class="text-[11px] text-gray-400 dark:text-gray-500">
-              <span data-mc-me-hint>普通评论将经安全审查池校验后公开展示</span>
-              ·
+              <span data-mc-me-hint>普通评论将经安全审查池校验后公开展示</span>·
               <a
                 data-mc-profile-link
                 href="https://connect.nanorocky.top/profile"
@@ -215,7 +279,11 @@ const { class: className } = Astro.props;
         </div>
 
         <div class="inline-flex items-center gap-1 text-xs bg-gray-100/80 dark:bg-[#141c30] p-0.5 rounded-xl border border-gray-200/70 dark:border-gray-700/60">
-          <button type="button" data-mc-tab="write" class="mc-sort-btn is-active">
+          <button
+            type="button"
+            data-mc-tab="write"
+            class="mc-sort-btn is-active"
+          >
             写作
           </button>
           <button type="button" data-mc-tab="preview" class="mc-sort-btn">
@@ -250,23 +318,62 @@ const { class: className } = Astro.props;
         ></textarea>
 
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-1 flex-wrap" aria-label="Markdown 快捷格式">
-            <button type="button" data-mc-md="bold" class="mc-tool-btn" title="粗体">
+          <div
+            class="flex items-center gap-1 flex-wrap"
+            aria-label="Markdown 快捷格式"
+          >
+            <button
+              type="button"
+              data-mc-md="bold"
+              class="mc-tool-btn"
+              data-tooltip="粗体"
+              aria-label="粗体"
+            >
               <strong>B</strong>
             </button>
-            <button type="button" data-mc-md="italic" class="mc-tool-btn" title="斜体">
+            <button
+              type="button"
+              data-mc-md="italic"
+              class="mc-tool-btn"
+              data-tooltip="斜体"
+              aria-label="斜体"
+            >
               <em>I</em>
             </button>
-            <button type="button" data-mc-md="code" class="mc-tool-btn font-mono" title="行内代码">
+            <button
+              type="button"
+              data-mc-md="code"
+              class="mc-tool-btn font-mono"
+              data-tooltip="行内代码"
+              aria-label="行内代码"
+            >
               `&lt;/&gt;`
             </button>
-            <button type="button" data-mc-md="codeblock" class="mc-tool-btn font-mono" title="代码块">
+            <button
+              type="button"
+              data-mc-md="codeblock"
+              class="mc-tool-btn font-mono"
+              data-tooltip="代码块"
+              aria-label="代码块"
+            >
               ```
             </button>
-            <button type="button" data-mc-md="quote" class="mc-tool-btn" title="引用">
+            <button
+              type="button"
+              data-mc-md="quote"
+              class="mc-tool-btn"
+              data-tooltip="引用"
+              aria-label="引用"
+            >
               &ldquo;
             </button>
-            <button type="button" data-mc-md="link" class="mc-tool-btn" title="链接">
+            <button
+              type="button"
+              data-mc-md="link"
+              class="mc-tool-btn"
+              data-tooltip="链接"
+              aria-label="链接"
+            >
               链接
             </button>
           </div>
@@ -341,16 +448,25 @@ const { class: className } = Astro.props;
     getConnectLoginUrl,
     getConnectProfileUrl,
     normalizeClientPagePath,
+    recordPageShare,
     recordPageview,
     submitComment,
+    toggleCommentDislike,
     toggleCommentLike,
     translateRejectReason,
     type CommentItem,
     type CommentSortMode,
     type ModerationPoolSummary,
+    type PageReactionState,
     type PublicUserProfile,
-  } from '@/utils/blogApi';
-  import { escapeHtml, renderSafeCommentMarkdown } from '@/utils/safeMarkdown';
+  } from "@/utils/blogApi";
+  import { renderViconSvg } from "@/utils/icons";
+  import { escapeHtml, renderSafeCommentMarkdown } from "@/utils/safeMarkdown";
+  import {
+    copyTextToClipboard,
+    hideMeowTooltip,
+    refreshMeowTooltip,
+  } from "@/utils/tooltip";
 
   interface ActiveMountCleanup {
     dispose: () => void;
@@ -362,29 +478,38 @@ const { class: className } = Astro.props;
     const ts = Date.parse(iso);
     if (!Number.isFinite(ts)) return { label: iso, title: iso };
     const date = new Date(ts);
-    const pad = (n: number) => String(n).padStart(2, '0');
+    const pad = (n: number) => String(n).padStart(2, "0");
     const exact = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
     const diffSec = Math.floor((Date.now() - ts) / 1000);
-    if (diffSec < 60) return { label: '刚刚', title: exact };
-    if (diffSec < 3600) return { label: `${Math.floor(diffSec / 60)} 分钟前`, title: exact };
-    if (diffSec < 86400) return { label: `${Math.floor(diffSec / 3600)} 小时前`, title: exact };
-    if (diffSec < 86400 * 7) return { label: `${Math.floor(diffSec / 86400)} 天前`, title: exact };
+    if (diffSec < 60) return { label: "刚刚", title: exact };
+    if (diffSec < 3600)
+      return { label: `${Math.floor(diffSec / 60)} 分钟前`, title: exact };
+    if (diffSec < 86400)
+      return { label: `${Math.floor(diffSec / 3600)} 小时前`, title: exact };
+    if (diffSec < 86400 * 7)
+      return { label: `${Math.floor(diffSec / 86400)} 天前`, title: exact };
     return { label: exact.slice(0, 10), title: exact };
   }
 
   function isSafeHttps(url?: string | null): boolean {
     if (!url) return false;
     try {
-      return new URL(url).protocol === 'https:';
+      return new URL(url).protocol === "https:";
     } catch {
       return false;
     }
   }
 
-  function renderAvatarHtml(user: PublicUserProfile, sizeClass: string): string {
-    const initial = escapeHtml((user.nickname || '猫').trim().charAt(0).toUpperCase());
+  function renderAvatarHtml(
+    user: PublicUserProfile,
+    sizeClass: string,
+  ): string {
+    const initial = escapeHtml(
+      (user.nickname || "猫").trim().charAt(0).toUpperCase(),
+    );
     if (isSafeHttps(user.avatarUrl)) {
-      return `<img src="${escapeHtml(user.avatarUrl)}" alt="${escapeHtml(user.nickname)}" loading="lazy" class="${sizeClass} rounded-full object-cover ring-2 ring-primary/10 shrink-0" onerror="this.style.display='none';this.nextElementSibling?.classList.remove('hidden')" /><span class="${sizeClass} rounded-full bg-primary/15 text-primary text-xs font-bold items-center justify-center shrink-0 hidden inline-flex">${initial}</span>`;
+      // 使用内联 display:none 防止被 Tailwind v4 的 inline-flex 覆盖导致出现双头像
+      return `<img src="${escapeHtml(user.avatarUrl)}" alt="${escapeHtml(user.nickname)}" loading="lazy" class="${sizeClass} rounded-full object-cover ring-2 ring-primary/10 shrink-0" onerror="this.style.display='none';var s=this.nextElementSibling;if(s)s.style.display='inline-flex';" /><span style="display:none" class="${sizeClass} rounded-full bg-primary/15 text-primary text-xs font-bold items-center justify-center shrink-0">${initial}</span>`;
     }
     return `<span class="${sizeClass} rounded-full bg-primary/15 text-primary text-xs font-bold inline-flex items-center justify-center shrink-0">${initial}</span>`;
   }
@@ -396,9 +521,9 @@ const { class: className } = Astro.props;
       : `<span class="font-semibold text-sm text-[var(--color-text)] truncate">${safeName}</span>`;
 
     const badge =
-      user.role === 'admin'
+      user.role === "admin"
         ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-primary/12 text-primary shrink-0">博主</span>`
-        : '';
+        : "";
 
     return `${nameHtml}${badge}`;
   }
@@ -407,7 +532,7 @@ const { class: className } = Astro.props;
     w.__meowCommentsCleanup?.dispose();
     w.__meowCommentsCleanup = undefined;
 
-    const root = document.getElementById('comments');
+    const root = document.getElementById("comments");
     if (!root) return;
 
     ensureSessionFocusSync();
@@ -415,63 +540,117 @@ const { class: className } = Astro.props;
     let disposed = false;
     const pagePath = normalizeClientPagePath(window.location.pathname);
     let viewer: PublicUserProfile | null = getCachedMeowUser();
-    let sort: CommentSortMode = 'newest';
+    let sort: CommentSortMode = "newest";
     let currentPage = 1;
     let hasMore = false;
     let totalComments = 0;
     let views = 0;
+    let pageReaction: PageReactionState | undefined = undefined;
     let comments: CommentItem[] = [];
     let myPendingComments: CommentItem[] = [];
     let replyTarget: { id: number; nickname: string } | null = null;
     let pendingDeleteId: number | null = null;
     let isSubmitting = false;
     let isLoadingList = false;
+    let hashScrolledOnce = false;
     let pollTimer: ReturnType<typeof setTimeout> | null = null;
     let pollAttempt = 0;
     let adminPanelOpen = false;
-    let adminTab: 'pending' | 'rejected' = 'pending';
+    let adminTab: "pending" | "rejected" = "pending";
 
     // DOM 引用
-    const countBadge = root.querySelector<HTMLElement>('[data-mc-count-badge]')!;
-    const viewsBadge = root.querySelector<HTMLElement>('[data-mc-views-badge]')!;
-    const sortButtons = root.querySelectorAll<HTMLButtonElement>('[data-mc-sort]');
-    const refreshBtn = root.querySelector<HTMLButtonElement>('[data-mc-refresh]')!;
-    const adminToggleBtn = root.querySelector<HTMLButtonElement>('[data-mc-admin-toggle]')!;
-    const adminPendingDot = root.querySelector<HTMLElement>('[data-mc-admin-pending-dot]')!;
-    const adminPanel = root.querySelector<HTMLElement>('[data-mc-admin-panel]')!;
-    const adminSummaryEl = root.querySelector<HTMLElement>('[data-mc-admin-summary]')!;
-    const adminListEl = root.querySelector<HTMLElement>('[data-mc-admin-list]')!;
-    const adminDrainBtn = root.querySelector<HTMLButtonElement>('[data-mc-admin-drain]')!;
-    const adminMsgEl = root.querySelector<HTMLElement>('[data-mc-admin-msg]')!;
-    const adminTabBtns = root.querySelectorAll<HTMLButtonElement>('[data-mc-admin-tab]');
+    const countBadge = root.querySelector<HTMLElement>(
+      "[data-mc-count-badge]",
+    )!;
+    const viewsBadge = root.querySelector<HTMLElement>(
+      "[data-mc-views-badge]",
+    )!;
+    const sortButtons =
+      root.querySelectorAll<HTMLButtonElement>("[data-mc-sort]");
+    const refreshBtn =
+      root.querySelector<HTMLButtonElement>("[data-mc-refresh]")!;
+    const adminToggleBtn = root.querySelector<HTMLButtonElement>(
+      "[data-mc-admin-toggle]",
+    )!;
+    const adminPendingDot = root.querySelector<HTMLElement>(
+      "[data-mc-admin-pending-dot]",
+    )!;
+    const adminPanel = root.querySelector<HTMLElement>(
+      "[data-mc-admin-panel]",
+    )!;
+    const adminSummaryEl = root.querySelector<HTMLElement>(
+      "[data-mc-admin-summary]",
+    )!;
+    const adminListEl = root.querySelector<HTMLElement>(
+      "[data-mc-admin-list]",
+    )!;
+    const adminDrainBtn = root.querySelector<HTMLButtonElement>(
+      "[data-mc-admin-drain]",
+    )!;
+    const adminMsgEl = root.querySelector<HTMLElement>("[data-mc-admin-msg]")!;
+    const adminTabBtns = root.querySelectorAll<HTMLButtonElement>(
+      "[data-mc-admin-tab]",
+    );
 
-    const loginPrompt = root.querySelector<HTMLElement>('[data-mc-login-prompt]')!;
-    const loginLink = root.querySelector<HTMLAnchorElement>('[data-mc-login-link]')!;
-    const recheckAuthBtn = root.querySelector<HTMLButtonElement>('[data-mc-recheck-auth]')!;
-    const formEl = root.querySelector<HTMLFormElement>('[data-mc-form]')!;
-    const meAvatar = root.querySelector<HTMLImageElement>('[data-mc-me-avatar]')!;
-    const meFallback = root.querySelector<HTMLElement>('[data-mc-me-fallback]')!;
-    const meName = root.querySelector<HTMLElement>('[data-mc-me-name]')!;
-    const meAdminBadge = root.querySelector<HTMLElement>('[data-mc-me-admin-badge]')!;
-    const meHint = root.querySelector<HTMLElement>('[data-mc-me-hint]')!;
-    const profileLink = root.querySelector<HTMLAnchorElement>('[data-mc-profile-link]')!;
+    const loginPrompt = root.querySelector<HTMLElement>(
+      "[data-mc-login-prompt]",
+    )!;
+    const loginLink = root.querySelector<HTMLAnchorElement>(
+      "[data-mc-login-link]",
+    )!;
+    const recheckAuthBtn = root.querySelector<HTMLButtonElement>(
+      "[data-mc-recheck-auth]",
+    )!;
+    const formEl = root.querySelector<HTMLFormElement>("[data-mc-form]")!;
+    const meAvatar = root.querySelector<HTMLImageElement>(
+      "[data-mc-me-avatar]",
+    )!;
+    const meFallback = root.querySelector<HTMLElement>(
+      "[data-mc-me-fallback]",
+    )!;
+    const meName = root.querySelector<HTMLElement>("[data-mc-me-name]")!;
+    const meAdminBadge = root.querySelector<HTMLElement>(
+      "[data-mc-me-admin-badge]",
+    )!;
+    const meHint = root.querySelector<HTMLElement>("[data-mc-me-hint]")!;
+    const profileLink = root.querySelector<HTMLAnchorElement>(
+      "[data-mc-profile-link]",
+    )!;
 
-    const replyBanner = root.querySelector<HTMLElement>('[data-mc-reply-banner]')!;
-    const replyLabel = root.querySelector<HTMLElement>('[data-mc-reply-label]')!;
-    const replyCancelBtn = root.querySelector<HTMLButtonElement>('[data-mc-reply-cancel]')!;
-    const tabBtns = root.querySelectorAll<HTMLButtonElement>('[data-mc-tab]');
-    const writePane = root.querySelector<HTMLElement>('[data-mc-write-pane]')!;
-    const previewPane = root.querySelector<HTMLElement>('[data-mc-preview-pane]')!;
-    const textarea = root.querySelector<HTMLTextAreaElement>('[data-mc-textarea]')!;
-    const charCountEl = root.querySelector<HTMLElement>('[data-mc-char-count]')!;
-    const submitBtn = root.querySelector<HTMLButtonElement>('[data-mc-submit]')!;
-    const submitText = root.querySelector<HTMLElement>('[data-mc-submit-text]')!;
-    const feedbackEl = root.querySelector<HTMLElement>('[data-mc-feedback]')!;
+    const replyBanner = root.querySelector<HTMLElement>(
+      "[data-mc-reply-banner]",
+    )!;
+    const replyLabel = root.querySelector<HTMLElement>(
+      "[data-mc-reply-label]",
+    )!;
+    const replyCancelBtn = root.querySelector<HTMLButtonElement>(
+      "[data-mc-reply-cancel]",
+    )!;
+    const tabBtns = root.querySelectorAll<HTMLButtonElement>("[data-mc-tab]");
+    const writePane = root.querySelector<HTMLElement>("[data-mc-write-pane]")!;
+    const previewPane = root.querySelector<HTMLElement>(
+      "[data-mc-preview-pane]",
+    )!;
+    const textarea =
+      root.querySelector<HTMLTextAreaElement>("[data-mc-textarea]")!;
+    const charCountEl = root.querySelector<HTMLElement>(
+      "[data-mc-char-count]",
+    )!;
+    const submitBtn =
+      root.querySelector<HTMLButtonElement>("[data-mc-submit]")!;
+    const submitText = root.querySelector<HTMLElement>(
+      "[data-mc-submit-text]",
+    )!;
+    const feedbackEl = root.querySelector<HTMLElement>("[data-mc-feedback]")!;
 
-    const ownPendingEl = root.querySelector<HTMLElement>('[data-mc-own-pending]')!;
-    const listEl = root.querySelector<HTMLElement>('[data-mc-list]')!;
-    const moreWrap = root.querySelector<HTMLElement>('[data-mc-more-wrap]')!;
-    const loadMoreBtn = root.querySelector<HTMLButtonElement>('[data-mc-load-more]')!;
+    const ownPendingEl = root.querySelector<HTMLElement>(
+      "[data-mc-own-pending]",
+    )!;
+    const listEl = root.querySelector<HTMLElement>("[data-mc-list]")!;
+    const moreWrap = root.querySelector<HTMLElement>("[data-mc-more-wrap]")!;
+    const loadMoreBtn = root.querySelector<HTMLButtonElement>(
+      "[data-mc-load-more]",
+    )!;
 
     loginLink.href = getConnectLoginUrl();
     profileLink.href = getConnectProfileUrl();
@@ -489,67 +668,80 @@ const { class: className } = Astro.props;
     function broadcastPageStats() {
       countBadge.textContent = String(totalComments);
       if (views > 0) {
-        viewsBadge.textContent = `· ${views} 次阅读`;
-        viewsBadge.classList.remove('hidden');
+        viewsBadge.innerHTML = `${renderViconSvg("eye", "w-3.5 h-3.5 opacity-80 shrink-0")}<span>${views}</span>`;
+        viewsBadge.classList.remove("hidden");
+        viewsBadge.classList.add("sm:inline-flex");
       }
       window.dispatchEvent(
-        new CustomEvent('meow-page-stats-updated', {
-          detail: { pagePath, views, totalComments },
+        new CustomEvent("meow-page-stats-updated", {
+          detail: {
+            pagePath,
+            views,
+            totalComments,
+            ...(pageReaction ? { pageReaction } : {}),
+          },
         }),
       );
     }
 
-    function showFeedback(message: string, kind: 'error' | 'success' | 'info') {
+    function showFeedback(message: string, kind: "error" | "success" | "info") {
       feedbackEl.textContent = message;
       feedbackEl.className =
-        'rounded-xl px-3.5 py-2.5 text-xs font-medium ' +
-        (kind === 'error'
-          ? 'bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-200 dark:border-rose-500/30'
-          : kind === 'success'
-            ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30'
-            : 'bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30');
-      feedbackEl.classList.remove('hidden');
+        "rounded-xl px-3.5 py-2.5 text-xs font-medium " +
+        (kind === "error"
+          ? "bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-200 dark:border-rose-500/30"
+          : kind === "success"
+            ? "bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30"
+            : "bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30");
+      feedbackEl.classList.remove("hidden");
     }
 
     function clearFeedback() {
-      feedbackEl.classList.add('hidden');
-      feedbackEl.textContent = '';
+      feedbackEl.classList.add("hidden");
+      feedbackEl.textContent = "";
     }
 
     function renderComposerAuth() {
       if (viewer) {
-        loginPrompt.classList.add('hidden');
-        formEl.classList.remove('hidden');
+        loginPrompt.classList.add("hidden");
+        formEl.classList.remove("hidden");
         meName.textContent = viewer.nickname;
-        meFallback.textContent = (viewer.nickname || '猫').trim().charAt(0).toUpperCase();
+        meFallback.textContent = (viewer.nickname || "猫")
+          .trim()
+          .charAt(0)
+          .toUpperCase();
         if (isSafeHttps(viewer.avatarUrl)) {
+          meAvatar.onerror = () => {
+            meAvatar.classList.add("hidden");
+            meFallback.classList.remove("hidden");
+          };
           meAvatar.src = viewer.avatarUrl;
           meAvatar.alt = viewer.nickname;
-          meAvatar.classList.remove('hidden');
-          meFallback.classList.add('hidden');
+          meAvatar.classList.remove("hidden");
+          meFallback.classList.add("hidden");
         } else {
-          meAvatar.classList.add('hidden');
-          meFallback.classList.remove('hidden');
+          meAvatar.classList.add("hidden");
+          meFallback.classList.remove("hidden");
         }
-        if (viewer.role === 'admin') {
-          meAdminBadge.classList.remove('hidden');
-          meHint.textContent = '博主身份已识别，评论免审直发';
-          adminToggleBtn.classList.remove('hidden');
-          adminToggleBtn.classList.add('inline-flex');
+        if (viewer.role === "admin") {
+          meAdminBadge.classList.remove("hidden");
+          meHint.textContent = "博主身份已识别，评论免审直发";
+          adminToggleBtn.classList.remove("hidden");
+          adminToggleBtn.classList.add("inline-flex");
         } else {
-          meAdminBadge.classList.add('hidden');
-          meHint.textContent = '评论将经安全审查池校验后公开展示';
-          adminToggleBtn.classList.add('hidden');
-          adminToggleBtn.classList.remove('inline-flex');
-          adminPanel.classList.add('hidden');
+          meAdminBadge.classList.add("hidden");
+          meHint.textContent = "普通评论将经安全审查池校验后公开展示";
+          adminToggleBtn.classList.add("hidden");
+          adminToggleBtn.classList.remove("inline-flex");
+          adminPanel.classList.add("hidden");
           adminPanelOpen = false;
         }
       } else {
-        loginPrompt.classList.remove('hidden');
-        formEl.classList.add('hidden');
-        adminToggleBtn.classList.add('hidden');
-        adminToggleBtn.classList.remove('inline-flex');
-        adminPanel.classList.add('hidden');
+        loginPrompt.classList.remove("hidden");
+        formEl.classList.add("hidden");
+        adminToggleBtn.classList.add("hidden");
+        adminToggleBtn.classList.remove("inline-flex");
+        adminPanel.classList.add("hidden");
         adminPanelOpen = false;
       }
     }
@@ -557,85 +749,97 @@ const { class: className } = Astro.props;
     function renderReplyBanner() {
       if (replyTarget) {
         replyLabel.textContent = `正在回复 @${replyTarget.nickname}`;
-        replyBanner.classList.remove('hidden');
-        replyBanner.classList.add('flex');
+        replyBanner.classList.remove("hidden");
+        replyBanner.classList.add("flex");
       } else {
-        replyBanner.classList.add('hidden');
-        replyBanner.classList.remove('flex');
+        replyBanner.classList.add("hidden");
+        replyBanner.classList.remove("flex");
       }
     }
 
     function renderStatusBanner(item: CommentItem): string {
-      if (item.status === 'pending') {
+      if (item.status === "pending") {
         return `<div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-500/15 border border-amber-200/80 dark:border-amber-500/30 text-[11px] font-medium text-amber-700 dark:text-amber-300"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span><span>审查池排队审核中，通过后将自动公开（当前仅你可见）</span></div>`;
       }
-      if (item.status === 'rejected') {
+      if (item.status === "rejected") {
         return `<div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-500/15 border border-rose-200/80 dark:border-rose-500/30 text-[11px] font-medium text-rose-600 dark:text-rose-300"><span>未通过内容审核：${escapeHtml(translateRejectReason(item.rejectReason))}（仅你可见）</span></div>`;
       }
-      return '';
+      return "";
     }
 
     function renderCommentNode(item: CommentItem, isReply: boolean): string {
       const timeInfo = formatRelativeTime(item.createdAt);
-      const isAdmin = viewer?.role === 'admin';
+      const isAdmin = viewer?.role === "admin";
       const confirmDelete = pendingDeleteId === item.id;
       const bodyHtml = renderSafeCommentMarkdown(item.content);
       const replyPrefix =
         isReply && item.replyTo
           ? `<span class="inline-flex items-center text-xs font-medium text-primary mr-1.5">回复 @${escapeHtml(item.replyTo.nickname)}</span>`
-          : '';
+          : "";
       const pinBadge =
         !isReply && item.isPinned
           ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-amber-100/90 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 shrink-0">置顶</span>`
-          : '';
+          : "";
       const uaTag = item.userAgent
         ? `<span class="text-[11px] text-gray-400 dark:text-gray-500 hidden sm:inline">· ${escapeHtml(item.userAgent)}</span>`
-        : '';
+        : "";
 
       const likeAction =
-        item.status === 'approved'
-          ? `<button type="button" data-mc-action="like" data-id="${item.id}" class="mc-action-btn ${item.likedByMe ? 'text-primary font-semibold' : ''}" title="${item.likedByMe ? '取消点赞' : '点赞'}"><svg class="w-3.5 h-3.5" fill="${item.likedByMe ? 'currentColor' : 'none'}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg><span class="tabular-nums">${item.likeCount > 0 ? item.likeCount : '赞'}</span></button>`
-          : '';
+        item.status === "approved"
+          ? `<button type="button" data-mc-action="like" data-id="${item.id}" class="meow-action-btn is-like ${item.likedByMe ? "is-active" : ""}" data-tooltip="${item.likedByMe ? "取消赞" : "赞"}" aria-label="${item.likedByMe ? "取消赞" : "赞"}" aria-pressed="${item.likedByMe ? "true" : "false"}">${renderViconSvg("likeOutlined")}${item.likeCount > 0 ? `<span class="tabular-nums">${item.likeCount}</span>` : ""}</button>`
+          : "";
+
+      const dislikeAction =
+        item.status === "approved"
+          ? `<button type="button" data-mc-action="dislike" data-id="${item.id}" class="meow-action-btn is-dislike ${item.dislikedByMe ? "is-active" : ""}" data-tooltip="${item.dislikedByMe ? "取消踩" : "踩"}" aria-label="${item.dislikedByMe ? "取消踩" : "踩"}" aria-pressed="${item.dislikedByMe ? "true" : "false"}">${renderViconSvg("dislikeOutlined")}</button>`
+          : "";
 
       const replyAction =
-        item.status === 'approved'
-          ? `<button type="button" data-mc-action="reply" data-id="${item.id}" data-nick="${escapeHtml(item.author.nickname)}" class="mc-action-btn">回复</button>`
-          : '';
+        item.status === "approved"
+          ? `<button type="button" data-mc-action="reply" data-id="${item.id}" data-nick="${escapeHtml(item.author.nickname)}" class="meow-action-btn is-reply" data-tooltip="回复" aria-label="回复">${renderViconSvg("calendarReply16Regular")}</button>`
+          : "";
+
+      const forwardAction =
+        item.status === "approved"
+          ? `<button type="button" data-mc-action="forward" data-id="${item.id}" class="meow-action-btn is-forward" data-tooltip="转发跳转评论" aria-label="转发跳转评论">${renderViconSvg("squareArrowForward20Regular")}</button>`
+          : "";
 
       const pinAction =
-        !isReply && isAdmin && item.status === 'approved'
-          ? `<button type="button" data-mc-action="pin" data-id="${item.id}" data-pinned="${item.isPinned ? '1' : '0'}" class="mc-action-btn">${item.isPinned ? '取消置顶' : '置顶'}</button>`
-          : '';
+        !isReply && isAdmin && item.status === "approved"
+          ? `<button type="button" data-mc-action="pin" data-id="${item.id}" data-pinned="${item.isPinned ? "1" : "0"}" class="meow-action-btn is-pin ${item.isPinned ? "is-active" : ""}" data-tooltip="${item.isPinned ? "取消置顶" : "置顶"}" aria-label="${item.isPinned ? "取消置顶" : "置顶"}">${renderViconSvg("verticalAlignTopOutlined")}</button>`
+          : "";
 
       const deleteAction = item.canDelete
         ? confirmDelete
-          ? `<span class="inline-flex items-center gap-1.5 text-xs"><button type="button" data-mc-action="delete-confirm" data-id="${item.id}" class="text-rose-500 font-semibold hover:underline cursor-pointer">确认删除</button><button type="button" data-mc-action="delete-cancel" class="text-gray-400 hover:text-gray-600 cursor-pointer">取消</button></span>`
-          : `<button type="button" data-mc-action="delete" data-id="${item.id}" class="mc-action-btn hover:text-rose-500">删除</button>`
-        : '';
+          ? `<span class="inline-flex items-center gap-1.5 text-xs ml-1 px-2 py-0.5 rounded-lg bg-rose-50 dark:bg-rose-500/15 border border-rose-200/80 dark:border-rose-500/30"><button type="button" data-mc-action="delete-confirm" data-id="${item.id}" class="text-rose-500 font-semibold hover:underline cursor-pointer">确认删除</button><span class="text-rose-300 dark:text-rose-500/50">·</span><button type="button" data-mc-action="delete-cancel" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 cursor-pointer">取消</button></span>`
+          : `<button type="button" data-mc-action="delete" data-id="${item.id}" class="meow-action-btn is-delete" data-tooltip="删除" aria-label="删除">${renderViconSvg("deleteDismiss28Regular")}</button>`
+        : "";
 
       const repliesHtml =
         !isReply && item.replies && item.replies.length > 0
-          ? `<div class="mt-3.5 pt-3 border-t border-gray-100 dark:border-gray-700/60 space-y-3 pl-2 sm:pl-4 border-l-2 border-l-primary/20">${item.replies.map((r) => renderCommentNode(r, true)).join('')}</div>`
-          : '';
+          ? `<div class="mt-3.5 pt-3 border-t border-gray-100 dark:border-gray-700/60 space-y-3 pl-2 sm:pl-4 border-l-2 border-l-primary/20">${item.replies.map((r) => renderCommentNode(r, true)).join("")}</div>`
+          : "";
 
       return `
-        <article class="${isReply ? 'py-1' : 'rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)] p-4 sm:p-5 shadow-xs transition-colors'}" data-comment-id="${item.id}">
+        <article id="comment-${item.id}" class="scroll-mt-24 ${isReply ? "py-1.5 px-1.5 -mx-1.5 rounded-xl transition-colors" : "rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)] p-4 sm:p-5 shadow-xs transition-colors"}" data-comment-id="${item.id}">
           <div class="flex items-start gap-3">
-            ${renderAvatarHtml(item.author, isReply ? 'w-7 h-7' : 'w-9 h-9')}
+            ${renderAvatarHtml(item.author, isReply ? "w-7 h-7" : "w-9 h-9")}
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-1.5 flex-wrap">
                 ${renderAuthorNameHtml(item.author)}
                 ${pinBadge}
-                <time class="text-[11px] text-gray-400 dark:text-gray-500 ml-0.5" title="${escapeHtml(timeInfo.title)}">${escapeHtml(timeInfo.label)}</time>
+                <time class="text-[11px] text-gray-400 dark:text-gray-500 ml-0.5 cursor-default" data-tooltip="${escapeHtml(timeInfo.title)}">${escapeHtml(timeInfo.label)}</time>
                 ${uaTag}
               </div>
               <div class="mt-1.5 text-sm leading-relaxed text-[var(--color-text)] mc-markdown break-words">
                 ${replyPrefix}${bodyHtml}
               </div>
               ${renderStatusBanner(item)}
-              <div class="mt-2.5 flex items-center gap-3.5 flex-wrap text-xs text-gray-400 dark:text-gray-500">
+              <div class="mt-2.5 flex items-center gap-1 flex-wrap text-xs text-gray-400 dark:text-gray-500">
                 ${likeAction}
+                ${dislikeAction}
                 ${replyAction}
+                ${forwardAction}
                 ${pinAction}
                 ${deleteAction}
               </div>
@@ -646,15 +850,32 @@ const { class: className } = Astro.props;
       `;
     }
 
+    function focusHashedComment(force = false) {
+      const m = /^#comment-(\d+)$/.exec(window.location.hash || "");
+      if (!m) return;
+      if (!force && hashScrolledOnce) return;
+      const target = root?.querySelector<HTMLElement>(`#comment-${m[1]}`);
+      if (!target) return;
+      hashScrolledOnce = true;
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      target.classList.remove("mc-comment-highlight");
+      void target.offsetWidth;
+      target.classList.add("mc-comment-highlight");
+      window.setTimeout(() => {
+        target.classList.remove("mc-comment-highlight");
+      }, 2500);
+    }
+
     function renderComments() {
+      hideMeowTooltip();
       if (myPendingComments.length > 0) {
         ownPendingEl.innerHTML = myPendingComments
           .map((item) => renderCommentNode(item, false))
-          .join('');
-        ownPendingEl.classList.remove('hidden');
+          .join("");
+        ownPendingEl.classList.remove("hidden");
       } else {
-        ownPendingEl.innerHTML = '';
-        ownPendingEl.classList.add('hidden');
+        ownPendingEl.innerHTML = "";
+        ownPendingEl.classList.add("hidden");
       }
 
       if (comments.length === 0) {
@@ -666,24 +887,24 @@ const { class: className } = Astro.props;
       } else {
         listEl.innerHTML = comments
           .map((item) => renderCommentNode(item, false))
-          .join('');
+          .join("");
       }
 
       if (hasMore) {
-        moreWrap.classList.remove('hidden');
+        moreWrap.classList.remove("hidden");
       } else {
-        moreWrap.classList.add('hidden');
+        moreWrap.classList.add("hidden");
       }
     }
 
     function collectPendingIds(): number[] {
       const ids: number[] = [];
       for (const c of myPendingComments) {
-        if (c.status === 'pending') ids.push(c.id);
+        if (c.status === "pending") ids.push(c.id);
       }
       for (const rootItem of comments) {
         for (const r of rootItem.replies || []) {
-          if (r.status === 'pending') ids.push(r.id);
+          if (r.status === "pending") ids.push(r.id);
         }
       }
       return ids;
@@ -716,7 +937,7 @@ const { class: className } = Astro.props;
           const res = await fetchReviewStatuses(pendingIds);
           let resolvedAny = false;
           for (const entry of res.items) {
-            if (entry.status !== 'pending') {
+            if (entry.status !== "pending") {
               resolvedAny = true;
             }
           }
@@ -736,7 +957,7 @@ const { class: className } = Astro.props;
       if (isLoadingList) return;
       isLoadingList = true;
       loadMoreBtn.disabled = true;
-      refreshBtn.classList.add('animate-spin');
+      refreshBtn.classList.add("animate-spin");
 
       try {
         const res = await fetchCommentsList({
@@ -752,6 +973,7 @@ const { class: className } = Astro.props;
         hasMore = res.hasMore;
         totalComments = res.totalComments;
         if (res.views > views) views = res.views;
+        if (res.pageReaction) pageReaction = res.pageReaction;
 
         if (append) {
           const existing = new Set(comments.map((c) => c.id));
@@ -767,20 +989,22 @@ const { class: className } = Astro.props;
         renderComments();
         broadcastPageStats();
         scheduleReviewPoll();
+        focusHashedComment(false);
 
-        if (viewer?.role === 'admin' && !append) {
+        if (viewer?.role === "admin" && !append) {
           void refreshAdminBadge();
         }
       } catch (err) {
         if (disposed) return;
-        const msg = err instanceof Error ? err.message : '加载评论失败，请稍后重试';
+        const msg =
+          err instanceof Error ? err.message : "加载评论失败，请稍后重试";
         if (!append) {
           listEl.innerHTML = `<div class="rounded-2xl bg-[var(--color-card)] border border-rose-200/70 dark:border-rose-500/30 p-6 text-center text-xs text-rose-500">${escapeHtml(msg)}</div>`;
         }
       } finally {
         isLoadingList = false;
         loadMoreBtn.disabled = false;
-        refreshBtn.classList.remove('animate-spin');
+        refreshBtn.classList.remove("animate-spin");
       }
     }
 
@@ -789,9 +1013,9 @@ const { class: className } = Astro.props;
     function renderAdminSummary(summary: ModerationPoolSummary) {
       if (summary.pendingCount > 0) {
         adminPendingDot.textContent = String(summary.pendingCount);
-        adminPendingDot.classList.remove('hidden');
+        adminPendingDot.classList.remove("hidden");
       } else {
-        adminPendingDot.classList.add('hidden');
+        adminPendingDot.classList.add("hidden");
       }
 
       adminSummaryEl.innerHTML = `
@@ -815,9 +1039,12 @@ const { class: className } = Astro.props;
     }
 
     async function refreshAdminBadge() {
-      if (viewer?.role !== 'admin') return;
+      if (viewer?.role !== "admin") return;
       try {
-        const res = await adminFetchModerationPool(adminTab, adminPanelOpen ? 30 : 1);
+        const res = await adminFetchModerationPool(
+          adminTab,
+          adminPanelOpen ? 30 : 1,
+        );
         if (disposed) return;
         renderAdminSummary(res.summary);
         if (adminPanelOpen) {
@@ -830,21 +1057,21 @@ const { class: className } = Astro.props;
 
     function renderAdminQueueItems(items: CommentItem[]) {
       if (items.length === 0) {
-        adminListEl.innerHTML = `<div class="rounded-xl bg-[var(--color-card)] border border-[var(--color-border)] py-6 text-center text-xs text-gray-400">${adminTab === 'pending' ? '当前审查池空空如也喵~' : '暂无已驳回评论记录'}</div>`;
+        adminListEl.innerHTML = `<div class="rounded-xl bg-[var(--color-card)] border border-[var(--color-border)] py-6 text-center text-xs text-gray-400">${adminTab === "pending" ? "当前审查池空空如也喵~" : "暂无已驳回评论记录"}</div>`;
         return;
       }
       adminListEl.innerHTML = items
         .map((item) => {
           const timeInfo = formatRelativeTime(item.createdAt);
           const rejectTag =
-            item.status === 'rejected' && item.rejectReason
+            item.status === "rejected" && item.rejectReason
               ? `<span class="px-2 py-0.5 rounded-md bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-300 text-[10px]">${escapeHtml(translateRejectReason(item.rejectReason))}</span>`
-              : '';
+              : "";
           return `
             <div class="rounded-xl bg-[var(--color-card)] border border-[var(--color-border)] p-3 space-y-2 text-xs">
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <div class="flex items-center gap-2 min-w-0">
-                  ${renderAvatarHtml(item.author, 'w-6 h-6')}
+                  ${renderAvatarHtml(item.author, "w-6 h-6")}
                   <span class="font-semibold text-[var(--color-text)] truncate">${escapeHtml(item.author.nickname)}</span>
                   <a href="${escapeHtml(item.pagePath)}" class="text-[11px] text-primary hover:underline truncate font-mono">${escapeHtml(item.pagePath)}</a>
                   ${rejectTag}
@@ -855,20 +1082,20 @@ const { class: className } = Astro.props;
               <div class="flex items-center justify-end gap-2">
                 <button type="button" data-mc-admin-action="approve" data-id="${item.id}" class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-semibold hover:brightness-95 cursor-pointer">人工通过</button>
                 ${
-                  item.status === 'pending'
+                  item.status === "pending"
                     ? `<button type="button" data-mc-admin-action="reject" data-id="${item.id}" class="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-300 font-semibold hover:brightness-95 cursor-pointer">驳回</button>`
-                    : ''
+                    : ""
                 }
                 <button type="button" data-mc-admin-action="delete" data-id="${item.id}" class="px-2.5 py-1 rounded-lg border border-[var(--color-border)] text-gray-500 hover:text-rose-500 cursor-pointer">删除</button>
               </div>
             </div>
           `;
         })
-        .join('');
+        .join("");
     }
 
     async function loadAdminPool() {
-      if (viewer?.role !== 'admin') return;
+      if (viewer?.role !== "admin") return;
       adminListEl.innerHTML = `<div class="py-6 text-center text-xs text-gray-400">正在加载审查池...</div>`;
       try {
         const res = await adminFetchModerationPool(adminTab, 30);
@@ -876,28 +1103,28 @@ const { class: className } = Astro.props;
         renderAdminSummary(res.summary);
         renderAdminQueueItems(res.items);
       } catch (err) {
-        adminListEl.innerHTML = `<div class="py-4 text-center text-xs text-rose-500">${escapeHtml(err instanceof Error ? err.message : '加载失败')}</div>`;
+        adminListEl.innerHTML = `<div class="py-4 text-center text-xs text-rose-500">${escapeHtml(err instanceof Error ? err.message : "加载失败")}</div>`;
       }
     }
 
     // ======================= 事件绑定 =======================
 
     sortButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener("click", () => {
         const nextSort = btn.dataset.mcSort as CommentSortMode;
         if (!nextSort || nextSort === sort) return;
         sort = nextSort;
-        sortButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
+        sortButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
         void loadComments(1, false);
       });
     });
 
-    refreshBtn.addEventListener('click', () => {
+    refreshBtn.addEventListener("click", () => {
       void loadComments(1, false);
     });
 
-    recheckAuthBtn.addEventListener('click', async () => {
-      recheckAuthBtn.textContent = '刷新中...';
+    recheckAuthBtn.addEventListener("click", async () => {
+      recheckAuthBtn.textContent = "刷新中...";
       try {
         viewer = await fetchMeowSession(true);
         renderComposerAuth();
@@ -905,161 +1132,167 @@ const { class: className } = Astro.props;
           await loadComments(1, false);
         }
       } finally {
-        recheckAuthBtn.textContent = '刷新状态';
+        recheckAuthBtn.textContent = "刷新状态";
       }
     });
 
-    adminToggleBtn.addEventListener('click', () => {
+    adminToggleBtn.addEventListener("click", () => {
       adminPanelOpen = !adminPanelOpen;
-      adminPanel.classList.toggle('hidden', !adminPanelOpen);
+      adminPanel.classList.toggle("hidden", !adminPanelOpen);
       if (adminPanelOpen) {
-        adminMsgEl.textContent = '';
+        adminMsgEl.textContent = "";
         void loadAdminPool();
       }
     });
 
     adminTabBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const next = btn.dataset.mcAdminTab === 'rejected' ? 'rejected' : 'pending';
+      btn.addEventListener("click", () => {
+        const next =
+          btn.dataset.mcAdminTab === "rejected" ? "rejected" : "pending";
         if (next === adminTab) return;
         adminTab = next;
-        adminTabBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        adminTabBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
         void loadAdminPool();
       });
     });
 
-    adminDrainBtn.addEventListener('click', async () => {
+    adminDrainBtn.addEventListener("click", async () => {
       adminDrainBtn.disabled = true;
-      adminMsgEl.textContent = '正在打包送审...';
+      adminMsgEl.textContent = "正在打包送审...";
       try {
         const res = await adminDrainModerationPool();
         renderAdminSummary(res.summary);
         const r = res.report;
         adminMsgEl.textContent =
           r.claimed === 0
-            ? '当前无待审条目'
-            : `已刷批 ${r.claimed} 条（${r.mode === 'batch' ? '批量' : '单条'}）：通过 ${r.approved} / 驳回 ${r.rejected} / 延后 ${r.deferred}`;
+            ? "当前无待审条目"
+            : `已刷批 ${r.claimed} 条（${r.mode === "batch" ? "批量" : "单条"}）：通过 ${r.approved} / 驳回 ${r.rejected} / 延后 ${r.deferred}`;
         await Promise.all([loadAdminPool(), loadComments(1, false)]);
       } catch (err) {
-        adminMsgEl.textContent = err instanceof Error ? err.message : '刷批失败';
+        adminMsgEl.textContent =
+          err instanceof Error ? err.message : "刷批失败";
       } finally {
         adminDrainBtn.disabled = false;
       }
     });
 
-    adminListEl.addEventListener('click', async (ev) => {
-      const btn = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-mc-admin-action]');
+    adminListEl.addEventListener("click", async (ev) => {
+      const btn = (ev.target as HTMLElement).closest<HTMLButtonElement>(
+        "[data-mc-admin-action]",
+      );
       if (!btn) return;
       const action = btn.dataset.mcAdminAction;
       const id = Number(btn.dataset.id);
       if (!id) return;
       btn.disabled = true;
       try {
-        if (action === 'approve') {
-          await adminDecideModeration(id, 'approved');
+        if (action === "approve") {
+          await adminDecideModeration(id, "approved");
           adminMsgEl.textContent = `评论 #${id} 已人工放行`;
-        } else if (action === 'reject') {
-          await adminDecideModeration(id, 'rejected', 'policy_violation');
+        } else if (action === "reject") {
+          await adminDecideModeration(id, "rejected", "policy_violation");
           adminMsgEl.textContent = `评论 #${id} 已驳回`;
-        } else if (action === 'delete') {
+        } else if (action === "delete") {
           await deleteComment(id);
           adminMsgEl.textContent = `评论 #${id} 已删除`;
         }
         await Promise.all([loadAdminPool(), loadComments(1, false)]);
       } catch (err) {
-        adminMsgEl.textContent = err instanceof Error ? err.message : '操作失败';
+        adminMsgEl.textContent =
+          err instanceof Error ? err.message : "操作失败";
       } finally {
         btn.disabled = false;
       }
     });
 
     tabBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener("click", () => {
         const mode = btn.dataset.mcTab;
-        tabBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
-        if (mode === 'preview') {
-          writePane.classList.add('hidden');
-          previewPane.classList.remove('hidden');
+        tabBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+        if (mode === "preview") {
+          writePane.classList.add("hidden");
+          previewPane.classList.remove("hidden");
           const raw = textarea.value.trim();
           previewPane.innerHTML = raw
             ? renderSafeCommentMarkdown(raw)
             : '<p class="text-gray-400 dark:text-gray-500 text-xs">还没有输入内容哦~</p>';
         } else {
-          previewPane.classList.add('hidden');
-          writePane.classList.remove('hidden');
+          previewPane.classList.add("hidden");
+          writePane.classList.remove("hidden");
           textarea.focus();
         }
       });
     });
 
-    root.querySelectorAll<HTMLButtonElement>('[data-mc-md]').forEach((btn) => {
-      btn.addEventListener('click', () => {
+    root.querySelectorAll<HTMLButtonElement>("[data-mc-md]").forEach((btn) => {
+      btn.addEventListener("click", () => {
         const kind = btn.dataset.mcMd;
         const start = textarea.selectionStart;
         const end = textarea.selectionEnd;
         const selected = textarea.value.slice(start, end);
-        let insert = '';
+        let insert = "";
         let cursorOffset = 0;
-        if (kind === 'bold') {
-          insert = `**${selected || '加粗文字'}**`;
+        if (kind === "bold") {
+          insert = `**${selected || "加粗文字"}**`;
           cursorOffset = selected ? insert.length : 2;
-        } else if (kind === 'italic') {
-          insert = `*${selected || '斜体文字'}*`;
+        } else if (kind === "italic") {
+          insert = `*${selected || "斜体文字"}*`;
           cursorOffset = selected ? insert.length : 1;
-        } else if (kind === 'code') {
-          insert = `\`${selected || 'code'}\``;
+        } else if (kind === "code") {
+          insert = `\`${selected || "code"}\``;
           cursorOffset = selected ? insert.length : 1;
-        } else if (kind === 'codeblock') {
-          insert = `\n\`\`\`\n${selected || '// code'}\n\`\`\`\n`;
+        } else if (kind === "codeblock") {
+          insert = `\n\`\`\`\n${selected || "// code"}\n\`\`\`\n`;
           cursorOffset = 5;
-        } else if (kind === 'quote') {
-          insert = `\n> ${selected || '引用内容'}\n`;
+        } else if (kind === "quote") {
+          insert = `\n> ${selected || "引用内容"}\n`;
           cursorOffset = 3;
-        } else if (kind === 'link') {
-          insert = `[${selected || '链接名称'}](https://)`;
+        } else if (kind === "link") {
+          insert = `[${selected || "链接名称"}](https://)`;
           cursorOffset = insert.length - 1;
         }
-        textarea.setRangeText(insert, start, end, 'end');
+        textarea.setRangeText(insert, start, end, "end");
         if (!selected) {
-          textarea.selectionStart = textarea.selectionEnd = start + cursorOffset;
+          textarea.selectionStart = textarea.selectionEnd =
+            start + cursorOffset;
         }
         textarea.focus();
         charCountEl.textContent = `${textarea.value.length} / 2000`;
       });
     });
 
-    textarea.addEventListener('input', () => {
+    textarea.addEventListener("input", () => {
       charCountEl.textContent = `${textarea.value.length} / 2000`;
-      if (!feedbackEl.classList.contains('hidden')) clearFeedback();
+      if (!feedbackEl.classList.contains("hidden")) clearFeedback();
     });
 
-    textarea.addEventListener('keydown', (ev) => {
-      if ((ev.ctrlKey || ev.metaKey) && ev.key === 'Enter') {
+    textarea.addEventListener("keydown", (ev) => {
+      if ((ev.ctrlKey || ev.metaKey) && ev.key === "Enter") {
         ev.preventDefault();
         formEl.requestSubmit();
       }
     });
 
-    replyCancelBtn.addEventListener('click', () => {
+    replyCancelBtn.addEventListener("click", () => {
       replyTarget = null;
       renderReplyBanner();
     });
 
-    formEl.addEventListener('submit', async (ev) => {
+    formEl.addEventListener("submit", async (ev) => {
       ev.preventDefault();
       if (isSubmitting) return;
       clearFeedback();
 
       const content = textarea.value.trim();
       if (!content) {
-        showFeedback('评论内容不能为空喵~', 'error');
+        showFeedback("评论内容不能为空喵~", "error");
         textarea.focus();
         return;
       }
 
       isSubmitting = true;
       submitBtn.disabled = true;
-      submitText.textContent = '提交中...';
+      submitText.textContent = "提交中...";
 
       try {
         const res = await submitComment({
@@ -1067,24 +1300,24 @@ const { class: className } = Astro.props;
           content,
           parentId: replyTarget?.id ?? null,
         });
-        textarea.value = '';
-        charCountEl.textContent = '0 / 2000';
+        textarea.value = "";
+        charCountEl.textContent = "0 / 2000";
         replyTarget = null;
         renderReplyBanner();
 
         // 切回写作视图
-        previewPane.classList.add('hidden');
-        writePane.classList.remove('hidden');
+        previewPane.classList.add("hidden");
+        writePane.classList.remove("hidden");
         tabBtns.forEach((b) =>
-          b.classList.toggle('is-active', b.dataset.mcTab === 'write'),
+          b.classList.toggle("is-active", b.dataset.mcTab === "write"),
         );
 
-        if (res.moderationStatus === 'approved') {
-          showFeedback('评论已直接发布喵~', 'success');
+        if (res.moderationStatus === "approved") {
+          showFeedback("评论已直接发布喵~", "success");
         } else {
           showFeedback(
-            '评论已提交至安全审查池，审核通过后将自动公开展示喵~',
-            'info',
+            "评论已提交至安全审查池，审核通过后将自动公开展示喵~",
+            "info",
           );
         }
 
@@ -1092,51 +1325,58 @@ const { class: className } = Astro.props;
       } catch (err) {
         if (
           err instanceof BlogApiError &&
-          (err.code === 'UNAUTHORIZED' || err.code === 'SESSION_EXPIRED')
+          (err.code === "UNAUTHORIZED" || err.code === "SESSION_EXPIRED")
         ) {
           viewer = null;
           renderComposerAuth();
         }
         showFeedback(
-          err instanceof Error ? err.message : '发送失败，请稍后重试喵~',
-          'error',
+          err instanceof Error ? err.message : "发送失败，请稍后重试喵~",
+          "error",
         );
       } finally {
         isSubmitting = false;
         submitBtn.disabled = false;
-        submitText.textContent = '发表评论';
+        submitText.textContent = "发表评论";
       }
     });
 
     function handleListClick(ev: Event) {
-      const btn = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-mc-action]');
+      const btn = (ev.target as HTMLElement).closest<HTMLButtonElement>(
+        "[data-mc-action]",
+      );
       if (!btn) return;
       const action = btn.dataset.mcAction;
       const id = Number(btn.dataset.id);
 
-      if (action === 'reply' && id) {
+      if (action === "reply" && id) {
         if (!viewer) {
-          window.open(getConnectLoginUrl(), '_blank', 'noopener,noreferrer');
+          window.open(getConnectLoginUrl(), "_blank", "noopener,noreferrer");
           return;
         }
-        replyTarget = { id, nickname: btn.dataset.nick || '猫友' };
+        replyTarget = { id, nickname: btn.dataset.nick || "猫友" };
         renderReplyBanner();
-        textarea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        textarea.scrollIntoView({ behavior: "smooth", block: "center" });
         textarea.focus();
         return;
       }
 
-      if (action === 'like' && id) {
+      if ((action === "like" || action === "dislike") && id) {
         if (!viewer) {
-          window.open(getConnectLoginUrl(), '_blank', 'noopener,noreferrer');
+          window.open(getConnectLoginUrl(), "_blank", "noopener,noreferrer");
           return;
         }
         btn.disabled = true;
-        void toggleCommentLike(id)
+        const req =
+          action === "like"
+            ? toggleCommentLike(id)
+            : toggleCommentDislike(id);
+        void req
           .then((res) => {
             const updateItem = (item: CommentItem) => {
               if (item.id === res.id) {
                 item.likedByMe = res.liked;
+                item.dislikedByMe = res.disliked;
                 item.likeCount = res.likeCount;
               }
               item.replies?.forEach(updateItem);
@@ -1146,8 +1386,12 @@ const { class: className } = Astro.props;
           })
           .catch((err) => {
             showFeedback(
-              err instanceof Error ? err.message : '点赞失败',
-              'error',
+              err instanceof Error
+                ? err.message
+                : action === "like"
+                  ? "赞操作失败"
+                  : "踩操作失败",
+              "error",
             );
           })
           .finally(() => {
@@ -1156,19 +1400,62 @@ const { class: className } = Astro.props;
         return;
       }
 
-      if (action === 'delete' && id) {
+      if (action === "forward" && id) {
+        const permalink = `${window.location.origin}${window.location.pathname}#comment-${id}`;
+        void copyTextToClipboard(permalink).then((ok) => {
+          if (ok) {
+            btn.classList.add("is-copied");
+            btn.dataset.tooltip = "已复制评论跳转链接喵~";
+            refreshMeowTooltip(btn);
+            window.setTimeout(() => {
+              if (!btn.isConnected) return;
+              btn.classList.remove("is-copied");
+              btn.dataset.tooltip = "转发跳转评论";
+              refreshMeowTooltip(btn);
+            }, 2000);
+            void recordPageShare(pagePath, `comment:${id}`)
+              .then((res) => {
+                if (disposed) return;
+                pageReaction = {
+                  likeCount: pageReaction?.likeCount ?? 0,
+                  shareCount: Math.max(
+                    pageReaction?.shareCount ?? 0,
+                    res.shares,
+                  ),
+                  likedByMe: pageReaction?.likedByMe ?? false,
+                  dislikedByMe: pageReaction?.dislikedByMe ?? false,
+                };
+                broadcastPageStats();
+              })
+              .catch(() => {
+                // 忽略转发计数上报网络抖动
+              });
+          } else {
+            btn.dataset.tooltip = "复制失败，请稍后重试";
+            refreshMeowTooltip(btn);
+            window.setTimeout(() => {
+              if (!btn.isConnected) return;
+              btn.dataset.tooltip = "转发跳转评论";
+              refreshMeowTooltip(btn);
+            }, 2000);
+          }
+        });
+        return;
+      }
+
+      if (action === "delete" && id) {
         pendingDeleteId = id;
         renderComments();
         return;
       }
 
-      if (action === 'delete-cancel') {
+      if (action === "delete-cancel") {
         pendingDeleteId = null;
         renderComments();
         return;
       }
 
-      if (action === 'delete-confirm' && id) {
+      if (action === "delete-confirm" && id) {
         btn.disabled = true;
         void deleteComment(id)
           .then(async () => {
@@ -1177,36 +1464,37 @@ const { class: className } = Astro.props;
           })
           .catch((err) => {
             showFeedback(
-              err instanceof Error ? err.message : '删除失败',
-              'error',
+              err instanceof Error ? err.message : "删除失败",
+              "error",
             );
           });
         return;
       }
 
-      if (action === 'pin' && id) {
-        const nextPinned = btn.dataset.pinned !== '1';
+      if (action === "pin" && id) {
+        const nextPinned = btn.dataset.pinned !== "1";
         btn.disabled = true;
         void adminTogglePin(id, nextPinned)
           .then(() => loadComments(1, false))
           .catch((err) => {
             showFeedback(
-              err instanceof Error ? err.message : '置顶操作失败',
-              'error',
+              err instanceof Error ? err.message : "置顶操作失败",
+              "error",
             );
           });
       }
     }
 
-    listEl.addEventListener('click', handleListClick);
-    ownPendingEl.addEventListener('click', handleListClick);
+    listEl.addEventListener("click", handleListClick);
+    ownPendingEl.addEventListener("click", handleListClick);
 
-    loadMoreBtn.addEventListener('click', () => {
+    loadMoreBtn.addEventListener("click", () => {
       void loadComments(currentPage + 1, true);
     });
 
     const onSessionChanged = (ev: Event) => {
-      const nextUser = (ev as CustomEvent<PublicUserProfile | null>).detail ?? null;
+      const nextUser =
+        (ev as CustomEvent<PublicUserProfile | null>).detail ?? null;
       const changed = (viewer?.userId ?? null) !== (nextUser?.userId ?? null);
       viewer = nextUser;
       renderComposerAuth();
@@ -1214,7 +1502,12 @@ const { class: className } = Astro.props;
         void loadComments(1, false);
       }
     };
-    window.addEventListener('meow-session-changed', onSessionChanged);
+    window.addEventListener("meow-session-changed", onSessionChanged);
+
+    const onHashChange = () => {
+      focusHashedComment(true);
+    };
+    window.addEventListener("hashchange", onHashChange);
 
     // 首次挂载：异步记录阅读量（30 分钟同访客防刷）并加载评论树
     void recordPageview(pagePath)
@@ -1233,13 +1526,14 @@ const { class: className } = Astro.props;
       dispose() {
         disposed = true;
         stopReviewPoll();
-        window.removeEventListener('meow-session-changed', onSessionChanged);
+        window.removeEventListener("meow-session-changed", onSessionChanged);
+        window.removeEventListener("hashchange", onHashChange);
       },
     };
   }
 
-  document.addEventListener('astro:page-load', mountCommentSection);
-  document.addEventListener('astro:before-swap', () => {
+  document.addEventListener("astro:page-load", mountCommentSection);
+  document.addEventListener("astro:before-swap", () => {
     w.__meowCommentsCleanup?.dispose();
     w.__meowCommentsCleanup = undefined;
   });
@@ -1291,17 +1585,6 @@ const { class: className } = Astro.props;
   .mc-tool-btn:hover {
     color: var(--color-primary);
     border-color: rgba(233, 83, 106, 0.45);
-  }
-
-  .mc-action-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    cursor: pointer;
-    transition: color 0.15s ease;
-  }
-  .mc-action-btn:hover {
-    color: var(--color-primary);
   }
 
   .mc-markdown :global(.mc-para) {

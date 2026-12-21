@@ -35,12 +35,20 @@ export interface CommentItem {
   isPinned: boolean;
   likeCount: number;
   likedByMe: boolean;
+  dislikedByMe: boolean;
   canDelete: boolean;
   userAgent: string;
   createdAt: string;
   author: PublicUserProfile;
   replyTo: PublicUserProfile | null;
   replies?: CommentItem[];
+}
+
+export interface PageReactionState {
+  likeCount: number;
+  shareCount: number;
+  likedByMe: boolean;
+  dislikedByMe: boolean;
 }
 
 export interface CommentsListResponse {
@@ -51,6 +59,7 @@ export interface CommentsListResponse {
   hasMore: boolean;
   totalComments: number;
   views: number;
+  pageReaction?: PageReactionState;
   comments: CommentItem[];
   myPendingComments: CommentItem[];
   viewer: PublicUserProfile | null;
@@ -388,9 +397,37 @@ export async function fetchReviewStatuses(ids: number[]): Promise<{
 export async function toggleCommentLike(commentId: number): Promise<{
   id: number;
   liked: boolean;
+  disliked: boolean;
   likeCount: number;
 }> {
   return await apiRequest(`/comments/${commentId}/like`, { method: "POST" });
+}
+
+export async function toggleCommentDislike(commentId: number): Promise<{
+  id: number;
+  liked: boolean;
+  disliked: boolean;
+  likeCount: number;
+}> {
+  return await apiRequest(`/comments/${commentId}/dislike`, { method: "POST" });
+}
+
+export async function togglePageReaction(
+  pagePath: string,
+  reaction: "like" | "dislike",
+): Promise<{
+  pagePath: string;
+  liked: boolean;
+  disliked: boolean;
+  likeCount: number;
+}> {
+  return await apiRequest("/stats/reaction", {
+    method: "POST",
+    body: {
+      pagePath: normalizeClientPagePath(pagePath),
+      reaction,
+    },
+  });
 }
 
 export async function deleteComment(commentId: number): Promise<{
@@ -409,6 +446,23 @@ export async function recordPageview(pagePath: string): Promise<{
   return await apiRequest("/stats/pageview", {
     method: "POST",
     body: { pagePath: normalizeClientPagePath(pagePath) },
+  });
+}
+
+export async function recordPageShare(
+  pagePath: string,
+  target = "doc",
+): Promise<{
+  pagePath: string;
+  shares: number;
+  incremented: boolean;
+}> {
+  return await apiRequest("/stats/share", {
+    method: "POST",
+    body: {
+      pagePath: normalizeClientPagePath(pagePath),
+      target,
+    },
   });
 }
 

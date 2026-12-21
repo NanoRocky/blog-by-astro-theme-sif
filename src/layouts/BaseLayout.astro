@@ -92,24 +92,36 @@ const pageTitle = title ? `${title} - ${SITE_HEAD}` : SITE_HEAD;
     <Footer />
 
     <script>
+      import {
+        copyTextToClipboard,
+        initGlobalTooltips,
+        refreshMeowTooltip,
+      } from '@/utils/tooltip';
+
       function initCopyButtons() {
         document.querySelectorAll('pre').forEach((pre) => {
           if (pre.parentElement?.classList.contains('code-block-wrapper')) return;
 
           const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
           copyBtn.className = 'copy-btn';
-          copyBtn.title = '复制代码';
+          copyBtn.dataset.tooltip = '复制代码';
+          copyBtn.setAttribute('aria-label', '复制代码');
           copyBtn.innerHTML =
             '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
 
           copyBtn.addEventListener('click', async () => {
             const code = pre.querySelector('code')?.textContent || pre.textContent || '';
-            await navigator.clipboard.writeText(code);
+            await copyTextToClipboard(code);
             copyBtn.classList.add('copied');
+            copyBtn.dataset.tooltip = '已复制喵~';
+            refreshMeowTooltip(copyBtn);
             copyBtn.innerHTML =
               '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
             setTimeout(() => {
               copyBtn.classList.remove('copied');
+              copyBtn.dataset.tooltip = '复制代码';
+              refreshMeowTooltip(copyBtn);
               copyBtn.innerHTML =
                 '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
             }, 2000);
@@ -123,8 +135,12 @@ const pageTitle = title ? `${title} - ${SITE_HEAD}` : SITE_HEAD;
         });
       }
 
+      initGlobalTooltips();
       initCopyButtons();
-      document.addEventListener('astro:after-swap', initCopyButtons);
+      document.addEventListener('astro:after-swap', () => {
+        initGlobalTooltips();
+        initCopyButtons();
+      });
     </script>
   </body>
 </html>

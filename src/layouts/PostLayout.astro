@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import TableOfContents from '@/components/TableOfContents.astro';
+import ArticleActions from '@/components/comments/ArticleActions.astro';
 import CommentSection from '@/components/comments/CommentSection.astro';
 interface MarkdownHeading {
   depth: number;
@@ -47,7 +48,10 @@ const {title, description, headings, cover} = Astro.props;
         <article class="prose max-w-none">
           <slot/>
         </article>
-        <div class="mt-10 pt-8 border-t border-gray-100 dark:border-gray-800">
+        <div class="mt-10 pt-6 border-t border-gray-100 dark:border-gray-800">
+          <ArticleActions />
+        </div>
+        <div class="mt-6 pt-8 border-t border-gray-100 dark:border-gray-800">
           <CommentSection />
         </div>
       </div>

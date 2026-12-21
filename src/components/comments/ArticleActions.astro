@@ -1,0 +1,79 @@
+---
+import { VICONS } from '@/utils/icons';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div
+  class:list={[
+    'not-prose flex items-center justify-center',
+    className,
+  ]}
+  data-meow-doc-actions
+>
+  <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)] shadow-xs">
+    <button
+      type="button"
+      data-doc-action="like"
+      class="meow-action-btn is-like !h-9 !min-w-9 !px-2.5 !rounded-xl"
+      data-tooltip="赞"
+      aria-label="赞"
+      aria-pressed="false"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox={VICONS.likeOutlined.viewBox}
+        class="!w-[18px] !h-[18px]"
+        aria-hidden="true"
+        set:html={VICONS.likeOutlined.body}
+      />
+      <span data-doc-like-count class="hidden tabular-nums text-xs"></span>
+    </button>
+
+    <button
+      type="button"
+      data-doc-action="dislike"
+      class="meow-action-btn is-dislike !h-9 !min-w-9 !px-2.5 !rounded-xl"
+      data-tooltip="踩"
+      aria-label="踩"
+      aria-pressed="false"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox={VICONS.dislikeOutlined.viewBox}
+        class="!w-[18px] !h-[18px]"
+        aria-hidden="true"
+        set:html={VICONS.dislikeOutlined.body}
+      />
+    </button>
+
+    <span class="w-px h-4 bg-gray-200 dark:bg-gray-700/80 mx-0.5" aria-hidden="true"></span>
+
+    <button
+      type="button"
+      data-doc-action="forward-doc"
+      class="meow-action-btn is-forward !h-9 !min-w-9 !px-2.5 !rounded-xl"
+      data-tooltip="转发整篇文档"
+      aria-label="转发整篇文档"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox={VICONS.squareArrowForward20Regular.viewBox}
+        class="!w-[18px] !h-[18px]"
+        aria-hidden="true"
+        set:html={VICONS.squareArrowForward20Regular.body}
+      />
+      <span data-doc-share-count class="hidden tabular-nums text-xs"></span>
+    </button>
+  </div>
+</div>
+
+<script>
+  import { initDocActionsController } from '@/utils/pageReactions';
+
+  initDocActionsController();
+</script>

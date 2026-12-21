@@ -68,7 +68,8 @@ function slugify(post: (typeof sorted)[0]) {
           target="_blank"
           rel="noopener noreferrer"
           class="text-gray-400 hover:text-primary transition-colors"
-          title={link.name}
+          data-tooltip={link.name}
+          aria-label={link.name}
         >
           {link.icon === 'github' && (
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">

@@ -79,7 +79,8 @@ for (const post of sorted) {
             target="_blank"
             rel="noopener noreferrer"
             class="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm transition-all duration-300 hover:scale-110"
-            title={link.name}
+            data-tooltip={link.name}
+            aria-label={link.name}
           >
             {link.icon === "github" && (
               <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
