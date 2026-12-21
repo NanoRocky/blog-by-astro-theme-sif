@@ -337,6 +337,7 @@ const { class: className } = Astro.props;
     fetchCommentsList,
     fetchMeowSession,
     fetchReviewStatuses,
+    getCachedMeowUser,
     getConnectLoginUrl,
     getConnectProfileUrl,
     normalizeClientPagePath,
@@ -413,7 +414,7 @@ const { class: className } = Astro.props;
 
     let disposed = false;
     const pagePath = normalizeClientPagePath(window.location.pathname);
-    let viewer: PublicUserProfile | null = null;
+    let viewer: PublicUserProfile | null = getCachedMeowUser();
     let sort: CommentSortMode = 'newest';
     let currentPage = 1;
     let hasMore = false;
@@ -474,6 +475,16 @@ const { class: className } = Astro.props;
 
     loginLink.href = getConnectLoginUrl();
     profileLink.href = getConnectProfileUrl();
+
+    // 挂载当下立即用已缓存的同域会话渲染写作态，切换文章 0ms 无感保持登录态（无需刷新页面）
+    renderComposerAuth();
+    if (!viewer) {
+      void fetchMeowSession(false).then((u) => {
+        if (disposed || !u) return;
+        viewer = u;
+        renderComposerAuth();
+      });
+    }
 
     function broadcastPageStats() {
       countBadge.textContent = String(totalComments);

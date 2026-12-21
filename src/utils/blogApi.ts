@@ -104,6 +104,12 @@ const ERROR_MESSAGES: Record<string, string> = {
   RATE_LIMITED: "发言太快啦，请稍等片刻再试喵~",
   DUPLICATE_COMMENT: "刚才已经发过一条一模一样的评论啦，请勿重复提交喵~",
   AUTH_SERVICE_UNAVAILABLE: "猫猫互联鉴权服务暂时不可用，请稍后重试",
+  DATABASE_UNAVAILABLE: "数据库连接暂时不可用，请检查数据库绑定配置或稍后重试",
+  DATABASE_SCHEMA_NOT_READY:
+    "评论数据库尚未完成建表初始化（请在 Makers SQL Editor 执行 schema.sql）",
+  DATABASE_PERMISSION_DENIED:
+    "数据库访问密钥或权限配置异常，请检查 Makers 控制台",
+  DATABASE_ERROR: "数据库查询异常，请稍后重试喵~",
   SERVICE_MISCONFIGURED: "评论服务暂未完成配置，请联系博主",
   INTERNAL_SERVER_ERROR: "服务开小差了，请稍后再试喵~",
   NETWORK_ERROR: "网络连接异常，请检查网络后重试喵~",
