@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import TableOfContents from '@/components/TableOfContents.astro';
-import Comment from '@/components/waline/Comment.astro';
+import CommentSection from '@/components/comments/CommentSection.astro';
 interface MarkdownHeading {
   depth: number;
   slug: string;
@@ -48,7 +48,7 @@ const {title, description, headings, cover} = Astro.props;
           <slot/>
         </article>
         <div class="mt-10 pt-8 border-t border-gray-100 dark:border-gray-800">
-          <Comment />
+          <CommentSection />
         </div>
       </div>
       <div class="hidden lg:block w-56 shrink-0 order-3"></div>

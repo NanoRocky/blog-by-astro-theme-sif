@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
 import PostLayout from '@/layouts/PostLayout.astro';
+import PageStats from '@/components/comments/PageStats.astro';
 import { getReadingTime, getWordCount } from '@/utils/readingTime';
 import { resolveCover } from '@/pages/_imageStore';
 
@@ -43,6 +44,7 @@ function formatDate(d: Date) {
       </time>
       <span>{wordCount} 字</span>
       <span>{readingTime} min read</span>
+      <PageStats />
     </div>
   </header>
   <Content />

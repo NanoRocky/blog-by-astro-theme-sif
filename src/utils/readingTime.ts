@@ -8,7 +8,7 @@ export function getReadingTime(text: string): number {
 export function getWordCount(text: string): number {
   const chineseChars = (text.match(/[\u4e00-\u9fff]/g) || []).length;
   const englishWords = text
-    .replace(/[\u4e00-\u9fff]/g, '')
+    .replace(/[\u4e00-\u9fff]/g, "")
     .trim()
     .split(/\s+/)
     .filter((w) => w.length > 0).length;

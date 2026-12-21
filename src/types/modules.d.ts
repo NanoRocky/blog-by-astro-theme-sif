@@ -1,4 +1,2 @@
-declare module '@waline/client/style' {
-  const content: any;
-  export default content;
-}
+// Custom module declarations for astro-theme-sify
+export {};
