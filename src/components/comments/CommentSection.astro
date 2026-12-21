@@ -264,7 +264,6 @@ const { class: className } = Astro.props;
               </span>
             </div>
             <p class="text-[11px] text-gray-400 dark:text-gray-500">
-              <span data-mc-me-hint>普通评论将经安全审查池校验后公开展示</span>·
               <a
                 data-mc-profile-link
                 href="https://connect.nanorocky.top/profile"
@@ -612,7 +611,6 @@ const { class: className } = Astro.props;
     const meAdminBadge = root.querySelector<HTMLElement>(
       "[data-mc-me-admin-badge]",
     )!;
-    const meHint = root.querySelector<HTMLElement>("[data-mc-me-hint]")!;
     const profileLink = root.querySelector<HTMLAnchorElement>(
       "[data-mc-profile-link]",
     )!;
@@ -725,12 +723,10 @@ const { class: className } = Astro.props;
         }
         if (viewer.role === "admin") {
           meAdminBadge.classList.remove("hidden");
-          meHint.textContent = "博主身份已识别，评论免审直发";
           adminToggleBtn.classList.remove("hidden");
           adminToggleBtn.classList.add("inline-flex");
         } else {
           meAdminBadge.classList.add("hidden");
-          meHint.textContent = "普通评论将经安全审查池校验后公开展示";
           adminToggleBtn.classList.add("hidden");
           adminToggleBtn.classList.remove("inline-flex");
           adminPanel.classList.add("hidden");
