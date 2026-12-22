@@ -24,12 +24,6 @@ const { class: className } = Astro.props;
       >
         0
       </span>
-      <span
-        data-mc-views-badge
-        class="text-xs text-gray-400 dark:text-gray-500 hidden items-center gap-1 tabular-nums select-none"
-        data-tooltip="阅读量"
-        aria-label="阅读量"
-      ></span>
     </div>
 
     <div class="flex items-center gap-2 flex-wrap">
@@ -561,9 +555,6 @@ const { class: className } = Astro.props;
     const countBadge = root.querySelector<HTMLElement>(
       "[data-mc-count-badge]",
     )!;
-    const viewsBadge = root.querySelector<HTMLElement>(
-      "[data-mc-views-badge]",
-    )!;
     const sortButtons =
       root.querySelectorAll<HTMLButtonElement>("[data-mc-sort]");
     const refreshBtn =
@@ -665,11 +656,6 @@ const { class: className } = Astro.props;
 
     function broadcastPageStats() {
       countBadge.textContent = String(totalComments);
-      if (views > 0) {
-        viewsBadge.innerHTML = `${renderViconSvg("eye", "w-3.5 h-3.5 opacity-80 shrink-0")}<span>${views}</span>`;
-        viewsBadge.classList.remove("hidden");
-        viewsBadge.classList.add("sm:inline-flex");
-      }
       window.dispatchEvent(
         new CustomEvent("meow-page-stats-updated", {
           detail: {
@@ -776,6 +762,8 @@ const { class: className } = Astro.props;
         !isReply && item.isPinned
           ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-amber-100/90 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 shrink-0">置顶</span>`
           : "";
+      const ipLocationText = (item.ipLocation || "").trim() || "未知";
+      const ipLocationTag = `<span class="text-[11px] text-gray-400 dark:text-gray-500 cursor-default" data-tooltip="评论发布时的 IP 属地">· IP属地：${escapeHtml(ipLocationText)}</span>`;
       const uaTag = item.userAgent
         ? `<span class="text-[11px] text-gray-400 dark:text-gray-500 hidden sm:inline">· ${escapeHtml(item.userAgent)}</span>`
         : "";
@@ -825,6 +813,7 @@ const { class: className } = Astro.props;
                 ${renderAuthorNameHtml(item.author)}
                 ${pinBadge}
                 <time class="text-[11px] text-gray-400 dark:text-gray-500 ml-0.5 cursor-default" data-tooltip="${escapeHtml(timeInfo.title)}">${escapeHtml(timeInfo.label)}</time>
+                ${ipLocationTag}
                 ${uaTag}
               </div>
               <div class="mt-1.5 text-sm leading-relaxed text-[var(--color-text)] mc-markdown break-words">

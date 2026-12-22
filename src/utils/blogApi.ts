@@ -37,6 +37,7 @@ export interface CommentItem {
   likedByMe: boolean;
   dislikedByMe: boolean;
   canDelete: boolean;
+  ipLocation?: string;
   userAgent: string;
   createdAt: string;
   author: PublicUserProfile;
