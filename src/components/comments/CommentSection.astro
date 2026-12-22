@@ -763,7 +763,7 @@ const { class: className } = Astro.props;
           ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-amber-100/90 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 shrink-0">置顶</span>`
           : "";
       const ipLocationText = (item.ipLocation || "").trim() || "未知";
-      const ipLocationTag = `<span class="text-[11px] text-gray-400 dark:text-gray-500 cursor-default" data-tooltip="评论发布时的 IP 属地">· IP属地：${escapeHtml(ipLocationText)}</span>`;
+      const ipLocationTag = `<span class="text-[11px] text-gray-400 dark:text-gray-500 cursor-default" data-tooltip="评论发布时的 IP 属地">· ${escapeHtml(ipLocationText)}</span>`;
       const uaTag = item.userAgent
         ? `<span class="text-[11px] text-gray-400 dark:text-gray-500 hidden sm:inline">· ${escapeHtml(item.userAgent)}</span>`
         : "";
