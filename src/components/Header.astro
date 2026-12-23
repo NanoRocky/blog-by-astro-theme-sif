@@ -82,8 +82,6 @@ function isArticleLabel(item: typeof NAV_ITEMS[number]) {
             <a
               id="user-primary-action"
               href={`${MEOW_CONNECT_URL}/login`}
-              target="_blank"
-              rel="noopener noreferrer"
               class="block px-4 py-2 text-sm text-gray-600 dark:text-gray-300 hover:text-primary hover:bg-primary/5 transition-colors"
             >
               猫猫互联登录
@@ -190,6 +188,7 @@ function isArticleLabel(item: typeof NAV_ITEMS[number]) {
     getCachedMeowUser,
     getConnectLoginUrl,
     getConnectProfileUrl,
+    redirectToConnectLogin,
     type PublicUserProfile,
   } from '@/utils/blogApi';
   import { refreshMeowTooltip } from '@/utils/tooltip';
@@ -251,6 +250,9 @@ function isArticleLabel(item: typeof NAV_ITEMS[number]) {
       adminPill.classList.toggle('hidden', user.role !== 'admin');
       primaryAction.textContent = '猫猫互联个人中心';
       primaryAction.href = getConnectProfileUrl();
+      primaryAction.target = '_blank';
+      primaryAction.rel = 'noopener noreferrer';
+      primaryAction.onclick = null;
 
       if (isSafeHttps(user.avatarUrl)) {
         userAvatar.onerror = () => {
@@ -287,9 +289,14 @@ function isArticleLabel(item: typeof NAV_ITEMS[number]) {
     adminPill.classList.add('hidden');
     primaryAction.textContent = '前往猫猫互联登录';
     primaryAction.href = getConnectLoginUrl();
+    primaryAction.removeAttribute('target');
+    primaryAction.removeAttribute('rel');
+    primaryAction.onclick = () => {
+      primaryAction.href = getConnectLoginUrl();
+    };
 
     userMenu.onclick = () => {
-      window.open(getConnectLoginUrl(), '_blank', 'noopener,noreferrer');
+      redirectToConnectLogin();
     };
   }
 

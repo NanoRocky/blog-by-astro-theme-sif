@@ -8,9 +8,9 @@
 import {
   fetchMeowSession,
   getCachedMeowUser,
-  getConnectLoginUrl,
   normalizeClientPagePath,
   recordPageShare,
+  redirectToConnectLogin,
   togglePageReaction,
   type PageReactionState,
 } from "@/utils/blogApi";
@@ -193,7 +193,7 @@ async function handleDocActionClick(btn: HTMLButtonElement): Promise<void> {
   if (!user) {
     const restore = action === "like" ? "赞" : "踩";
     flashTooltip(btn, "请先通过猫猫互联登录喵~", restore, 2000);
-    window.open(getConnectLoginUrl(), "_blank", "noopener,noreferrer");
+    redirectToConnectLogin();
     return;
   }
 

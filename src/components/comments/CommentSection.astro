@@ -192,7 +192,7 @@ const { class: className } = Astro.props;
             使用「猫猫互联」登录后即可发表评论或赞踩喵~
           </p>
           <p class="text-xs text-gray-400 dark:text-gray-500 mt-0.5">
-            全站同域无感同步头像与昵称，登录完成后切回本页会自动刷新状态
+            全站同域无感同步头像与昵称，登录完成后自动回到当前文章页
           </p>
         </div>
       </div>
@@ -201,8 +201,6 @@ const { class: className } = Astro.props;
         <a
           data-mc-login-link
           href="https://connect.nanorocky.top/login"
-          target="_blank"
-          rel="noopener noreferrer"
           class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-primary text-white hover:opacity-90 shadow-sm transition-all"
         >
           <span>前往猫猫互联登录</span>
@@ -216,7 +214,7 @@ const { class: className } = Astro.props;
             <path
               stroke-linecap="round"
               stroke-linejoin="round"
-              d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+              d="M13 7l5 5m0 0l-5 5m5-5H6"
             />
           </svg>
         </a>
@@ -443,6 +441,7 @@ const { class: className } = Astro.props;
     normalizeClientPagePath,
     recordPageShare,
     recordPageview,
+    redirectToConnectLogin,
     submitComment,
     toggleCommentDislike,
     toggleCommentLike,
@@ -641,7 +640,13 @@ const { class: className } = Astro.props;
       "[data-mc-load-more]",
     )!;
 
-    loginLink.href = getConnectLoginUrl();
+    const buildCommentsReturnUrl = (hash = "#comments") =>
+      `${window.location.origin}${window.location.pathname}${window.location.search}${hash}`;
+
+    loginLink.href = getConnectLoginUrl(buildCommentsReturnUrl());
+    loginLink.addEventListener("click", () => {
+      loginLink.href = getConnectLoginUrl(buildCommentsReturnUrl());
+    });
     profileLink.href = getConnectProfileUrl();
 
     // 挂载当下立即用已缓存的同域会话渲染写作态，切换文章 0ms 无感保持登录态（无需刷新页面）
@@ -1336,7 +1341,7 @@ const { class: className } = Astro.props;
 
       if (action === "reply" && id) {
         if (!viewer) {
-          window.open(getConnectLoginUrl(), "_blank", "noopener,noreferrer");
+          redirectToConnectLogin(buildCommentsReturnUrl(`#comment-${id}`));
           return;
         }
         replyTarget = { id, nickname: btn.dataset.nick || "猫友" };
@@ -1348,7 +1353,7 @@ const { class: className } = Astro.props;
 
       if ((action === "like" || action === "dislike") && id) {
         if (!viewer) {
-          window.open(getConnectLoginUrl(), "_blank", "noopener,noreferrer");
+          redirectToConnectLogin(buildCommentsReturnUrl(`#comment-${id}`));
           return;
         }
         btn.disabled = true;

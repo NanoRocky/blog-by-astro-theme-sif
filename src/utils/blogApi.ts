@@ -158,8 +158,26 @@ export function normalizeClientPagePath(rawPathname: string): string {
   return cleaned || "/";
 }
 
-export function getConnectLoginUrl(): string {
-  return `${MEOW_CONNECT_URL}/login`;
+export function getConnectLoginUrl(returnUrl?: string): string {
+  const loginUrl = new URL(`${MEOW_CONNECT_URL}/login`);
+  const rawTarget =
+    returnUrl ?? (typeof window !== "undefined" ? window.location.href : "");
+  if (rawTarget) {
+    try {
+      const parsed = new URL(rawTarget);
+      if (parsed.protocol === "https:") {
+        loginUrl.searchParams.set("redirect", parsed.toString());
+      }
+    } catch {
+      // 忽略无效 URL
+    }
+  }
+  return loginUrl.toString();
+}
+
+export function redirectToConnectLogin(returnUrl?: string): void {
+  if (typeof window === "undefined") return;
+  window.location.href = getConnectLoginUrl(returnUrl);
 }
 
 export function getConnectProfileUrl(): string {
